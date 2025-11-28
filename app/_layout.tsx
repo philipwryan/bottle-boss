@@ -1,24 +1,57 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
-import { Stack } from 'expo-router';
-import { StatusBar } from 'expo-status-bar';
-import 'react-native-reanimated';
+import { Tabs } from 'expo-router';
+import { Martini, Package, ScanLine, ShoppingCart } from 'lucide-react-native';
 
-import { useColorScheme } from '@/hooks/use-color-scheme';
-
-export const unstable_settings = {
-  anchor: '(tabs)',
-};
-
-export default function RootLayout() {
-  const colorScheme = useColorScheme();
-
+export default function TabLayout() {
   return (
-    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-      <Stack>
-        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
-      </Stack>
-      <StatusBar style="auto" />
-    </ThemeProvider>
+    <Tabs
+      screenOptions={{
+        headerShown: false, // Hides the top header
+        tabBarStyle: {
+          backgroundColor: '#1E1E1E', // Dark Grey Bar
+          borderTopColor: '#333',
+          height: 88, // Taller bar for modern feel
+          paddingTop: 10,
+        },
+        tabBarActiveTintColor: '#D4AF37', // Whiskey Gold when active
+        tabBarInactiveTintColor: '#666', // Grey when inactive
+        tabBarLabelStyle: {
+          fontSize: 12,
+          marginBottom: 5,
+          fontWeight: '600',
+        },
+      }}>
+      
+      <Tabs.Screen
+        name="index"
+        options={{
+          title: 'My Bar',
+          tabBarIcon: ({ color }) => <Package size={24} color={color} />,
+        }}
+      />
+      
+      <Tabs.Screen
+        name="recipes"
+        options={{
+          title: 'Recipes',
+          tabBarIcon: ({ color }) => <Martini size={24} color={color} />,
+        }}
+      />
+
+      <Tabs.Screen
+        name="scan"
+        options={{
+          title: 'Scan',
+          tabBarIcon: ({ color }) => <ScanLine size={24} color={color} />,
+        }}
+      />
+
+      <Tabs.Screen
+        name="shop"
+        options={{
+          title: 'Shop',
+          tabBarIcon: ({ color }) => <ShoppingCart size={24} color={color} />,
+        }}
+      />
+    </Tabs>
   );
 }
